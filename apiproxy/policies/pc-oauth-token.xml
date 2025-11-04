@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<PopulateCache continueOnError="false" enabled="true" name="pc-oauth-token">
+  <DisplayName>pc-oauth-token</DisplayName>
+  <!-- The cache to write to. -->
+  <CacheResource>oauth-access-token</CacheResource>
+  <!-- The source of the data, a variable containing the value. -->
+  <Source>clientrequest.oauthtoken</Source>
+  <!-- An enumeration representing a prefix for namespace scope. -->
+  <Scope>Exclusive</Scope>
+  <!-- A unique pointer (a flow variable value) to the data. Use this later to retrieve it. -->
+  <CacheKey>
+    <KeyFragment>apiAccessToken</KeyFragment>
+    <KeyFragment ref="request.header.apikey"/>
+  </CacheKey>
+  <!-- Entries placed into the cache with this policy will expire after 600 seconds. -->
+  <ExpirySettings>
+    <TimeoutInSec>60</TimeoutInSec>
+  </ExpirySettings>
+</PopulateCache>

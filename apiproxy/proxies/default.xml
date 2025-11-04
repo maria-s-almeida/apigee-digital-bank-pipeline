@@ -1,0 +1,88 @@
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<ProxyEndpoint name="default">
+  <Description/>
+  <FaultRules/>
+  <PreFlow name="PreFlow">
+    <Request>
+      <Step>
+        <Name>cors-bankigee</Name>
+      </Step>
+      <Step>
+        <Name>lc-oauth-token</Name>
+      </Step>
+      <Step>
+        <Condition>lookupcache.lc-oauth-token.cachehit = false</Condition>
+        <Name>ev-oauth-token</Name>
+      </Step>
+      <Step>
+        <Name>va-auth</Name>
+      </Step>
+      <Step>
+        <Condition>lookupcache.lc-oauth-token.cachehit = false</Condition>
+        <Name>pc-oauth-token</Name>
+      </Step>
+      <Step>
+        <Name>sa-1000-qps</Name>
+      </Step>
+      <Step>
+        <Name>oas-validation</Name>
+      </Step>
+    </Request>
+    <Response/>
+  </PreFlow>
+  <PostFlow name="PostFlow">
+    <Request/>
+    <Response/>
+  </PostFlow>
+  <Flows>
+    <Flow name="getUsers">
+      <Description>Retrieves a list of users</Description>
+      <Request/>
+      <Response/>
+      <Condition>(proxy.pathsuffix MatchesPath "/users") and (request.verb = "GET")</Condition>
+    </Flow>
+    <Flow name="createUser">
+      <Description>Create a new user</Description>
+      <Request/>
+      <Response/>
+      <Condition>(proxy.pathsuffix MatchesPath "/users") and (request.verb = "POST")</Condition>
+    </Flow>
+    <Flow name="getUserById">
+      <Description>Retrieve a specific user by ID</Description>
+      <Request/>
+      <Response/>
+      <Condition>(proxy.pathsuffix MatchesPath "/users/{userId}") and (request.verb = "GET")</Condition>
+    </Flow>
+    <Flow name="updateUser">
+      <Description>Update an existing user by ID</Description>
+      <Request/>
+      <Response/>
+      <Condition>(proxy.pathsuffix MatchesPath "/users/{userId}") and (request.verb = "PUT")</Condition>
+    </Flow>
+    <Flow name="deleteUser">
+      <Description>Deletes a user by ID</Description>
+      <Request/>
+      <Response/>
+      <Condition>(proxy.pathsuffix MatchesPath "/users/{userId}") and (request.verb = "DELETE")</Condition>
+    </Flow>
+    <Flow name="getAccountBalance">
+      <Description>Retrieve account balance</Description>
+      <Request/>
+      <Response/>
+      <Condition>(proxy.pathsuffix MatchesPath "/accounts/{accountId}/balance") and (request.verb = "GET")</Condition>
+    </Flow>
+    <Flow name="initiatePayment">
+      <Description>Initiate a payment/funds transfer</Description>
+      <Request/>
+      <Response/>
+      <Condition>(proxy.pathsuffix MatchesPath "/payments") and (request.verb = "POST")</Condition>
+    </Flow>
+  </Flows>
+  <HTTPProxyConnection>
+    <BasePath>/v1/bankigee</BasePath>
+    <Properties/>
+  </HTTPProxyConnection>
+  <RouteRule name="bankigee">
+    <TargetEndpoint>bankigee</TargetEndpoint>
+  </RouteRule>
+</ProxyEndpoint>

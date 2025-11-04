@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<OASValidation continueOnError="false" enabled="true" name="oas-validation">
+  <DisplayName>oas-validation</DisplayName>
+  <Properties/>
+  <Source>request</Source>
+  <OASResource>oas://digital-banking-and-payment-platform-api.yaml</OASResource>
+</OASValidation>

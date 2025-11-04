@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<APIProxy revision="1" name="digital-bank-apigee">
+  <DisplayName/>
+  <Description>    
+    The Bankigee API is a secure tool that enables developers and business partners to connect their applications with Bankigee's core banking system. It allows them to programmatically access financial data and execute banking services, which facilitates the creation of innovative fintech apps, integrated payment systems, and personalized financial tools.  
+  </Description>
+  <CreatedAt>1753139289321</CreatedAt>
+  <LastModifiedAt>1753139289321</LastModifiedAt>
+  <BasePaths>/v1/bankigee</BasePaths>
+  <ProxyEndpoints>
+    <ProxyEndpoint>default</ProxyEndpoint>
+  </ProxyEndpoints>
+</APIProxy>

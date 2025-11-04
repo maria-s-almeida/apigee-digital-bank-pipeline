@@ -1,0 +1,35 @@
+{
+    "version":"1.0",
+    "envConfig":{
+       "target_apigee_env":{
+          "targetServers":[
+             {
+                "name":"bankigee-server",
+                "host":"httpbin.org",
+                "isEnabled":true,
+                "port":443,
+                "sSLInfo": {
+                  "enabled": "true"
+              }
+             }
+          ],
+          "virtualHosts":[],
+          "references":[],
+          "caches":[],
+          "resourcefiles":[],
+          "flowhooks":[],
+          "extensions":[],
+          "keystores":[],
+          "aliases":[]
+       }
+    },
+    "orgConfig":{
+       "specs":[],
+       "apiProducts":[],
+       "userroles":[],
+       "reports":[],
+       "developers":[],
+       "developerApps":{},
+       "importKeys":{}
+    }
+ }

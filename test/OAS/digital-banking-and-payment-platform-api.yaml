@@ -1,0 +1,373 @@
+openapi: 3.0.0
+info:
+  title: Digital Banking and Payment Platform API
+  description: >-
+    The Bankigee API is a secure tool that enables developers and business partners to connect their applications with Bankigee's core banking system. It allows them to programmatically access financial data and execute banking services, which facilitates the creation of innovative fintech apps, integrated payment systems, and personalized financial tools.  
+  version: 1.0.0
+servers:
+  - url: https://35-241-29-146.nip.io/v1/bankigee
+  - url: https://bankigee-api-414768999279.europe-west2.run.app
+  - url: https://bankigee-bank-414768999279.europe-west2.run.app
+tags:
+  - name: users
+    description: Operations related to user accounts.
+  - name: accounts
+    description: Operations related to financial accounts.
+  - name: payments
+    description: Operations related to payments and funds transfers.
+paths:
+  /users:
+    get:
+      tags:
+        - users
+      summary: Retrieves a list of users
+      description: Retrieves a list of all user accounts from the system.
+      operationId: getUsers
+      security:
+        - api_key: []
+        - BearerAuth: []
+      responses:
+        '200':
+          description: A list of users.
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/User'
+        '500':
+          description: Internal Server Error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+    post:
+      tags:
+        - users
+      summary: Create a new user
+      description: Creates a new user account with the provided details.
+      operationId: createUser
+      security:
+        - api_key: []
+        - BearerAuth: []
+      requestBody:
+        description: User object that needs to be created.
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/UserInput'
+            examples:
+              user:
+                summary: Creating a new user
+                value:
+                  firstName: John
+                  lastName: Doe
+                  email: john.doe@example.com
+                  password: SecurePassword123!
+                  phoneNumber: '+15551234567'
+                  homeAddress: 123 Main St, Anytown, USA
+      responses:
+        '201':
+          description: Successful user creation.
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  userId:
+                    type: string
+                    description: The unique identifier of the newly created user.
+                    example: 62783bf0-4953-4f5a-8201-4e3431a49947
+        '400':
+          description: Invalid input data provided.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '409':
+          description: An account with the specified email already exists.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+  /users/{userId}:
+    parameters:
+      - name: userId
+        in: path
+        required: true
+        description: The unique identifier of the user.
+        schema:
+          type: string
+    get:
+      tags:
+        - users
+      summary: Retrieve a specific user by ID
+      description: Retrieves a user's details based on their unique identifier.
+      operationId: getUserById
+      security:
+        - api_key: []
+        - BearerAuth: []
+      responses:
+        '200':
+          description: Successful operation.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/User'
+        '404':
+          description: User not found.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+    put:
+      tags:
+        - users
+      summary: Update an existing user by ID
+      description: Updates an existing user's information based on their ID.
+      operationId: updateUser
+      security:
+        - api_key: []
+        - BearerAuth: []
+      requestBody:
+        description: User object that needs to be updated.
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/UserInput'
+      responses:
+        '200':
+          description: User updated successfully.
+        '404':
+          description: User not found.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+    delete:
+      tags:
+        - users
+      summary: Deletes a user by ID
+      description: Deletes a user by their unique identifier.
+      operationId: deleteUser
+      security:
+        - api_key: []
+        - BearerAuth: []
+      responses:
+        '204':
+          description: User successfully deleted.
+        '404':
+          description: User not found.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+  /accounts/{accountId}/balance:
+    parameters:
+      - name: accountId
+        in: path
+        required: true
+        description: The ID of the account to retrieve the balance for.
+        schema:
+          type: string
+    get:
+      tags:
+        - accounts
+      summary: Retrieve account balance
+      description: Retrieves the balance for a specific account. Requires authentication.
+      operationId: getAccountBalance
+      security:
+        - api_key: []
+        - BearerAuth: []
+      responses:
+        '200':
+          description: Successful operation.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Balance'
+        '401':
+          description: Unauthorized access.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '404':
+          description: Account not found.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+  /payments:
+    post:
+      tags:
+        - payments
+      summary: Initiate a payment/funds transfer
+      description: Initiates a new payment/funds transfer from one account to another.
+      operationId: initiatePayment
+      security:
+        - api_key: []
+        - BearerAuth: []
+      requestBody:
+        description: Payment request object.
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/PaymentRequest'
+      responses:
+        '200':
+          description: Successful payment initiation.
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  transactionId:
+                    type: string
+                    description: The ID of the initiated transaction.
+        '400':
+          description: Bad Request - Invalid input.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '403':
+          description: Forbidden - Insufficient funds.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+components:
+  securitySchemes:
+    api_key:
+      type: apiKey
+      name: apikey
+      in: header
+    BearerAuth:
+      type: http
+      scheme: bearer
+  schemas:
+    User:
+      type: object
+      description: Represents a user account in the system.
+      properties:
+        id:
+          type: string
+          description: The unique identifier for the user.
+        firstName:
+          type: string
+          description: The first name of the user.
+        lastName:
+          type: string
+          description: The last name of the user.
+        email:
+          type: string
+          format: email
+          description: The email address of the user.
+        createdAt:
+          type: string
+          format: date-time
+          description: The timestamp when the user account was created.
+        updatedAt:
+          type: string
+          format: date-time
+          description: The timestamp when the user account was last updated.
+      required:
+        - id
+        - firstName
+        - lastName
+        - email
+        - createdAt
+        - updatedAt
+    UserInput:
+      type: object
+      description: Represents the input data for creating or updating a user.
+      properties:
+        firstName:
+          type: string
+          description: The first name of the user.
+        lastName:
+          type: string
+          description: The last name of the user.
+        email:
+          type: string
+          format: email
+          description: The email address of the user. Must be unique.
+        password:
+          type: string
+          description: Password for the user account.
+        phoneNumber:
+          type: string
+          description: The phone number of the user.
+        homeAddress:
+          type: string
+          description: The home address of the user.
+      required:
+        - firstName
+        - lastName
+        - email
+        - password
+        - phoneNumber
+        - homeAddress
+    Balance:
+      type: object
+      description: Represents the balance information for a specific account.
+      properties:
+        accountId:
+          type: string
+          description: The ID of the account.
+        availableBalance:
+          type: number
+          format: double
+          description: The available balance of the account.
+        pendingBalance:
+          type: number
+          format: double
+          description: The pending balance of the account.
+        currency:
+          type: string
+          description: The currency of the balance.
+      required:
+        - accountId
+        - availableBalance
+        - currency
+    PaymentRequest:
+      type: object
+      description: Schema for initiating a payment transaction.
+      properties:
+        senderAccountId:
+          type: string
+          description: The account ID of the sender.
+        recipientAccountId:
+          type: string
+          description: The account ID of the recipient.
+        amount:
+          type: number
+          format: double
+          description: The amount to be transferred.
+        currency:
+          type: string
+          description: The currency of the transfer (e.g., USD, EUR).
+        description:
+          type: string
+          description: Optional description for the payment.
+      required:
+        - senderAccountId
+        - recipientAccountId
+        - amount
+        - currency
+    Error:
+      type: object
+      description: Schema for a generic error response.
+      properties:
+        code:
+          type: string
+          description: The error code.
+        message:
+          type: string
+          description: A human-readable description of the error.
+      required:
+        - code
+        - message

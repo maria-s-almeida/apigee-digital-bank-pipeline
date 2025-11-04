@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<LookupCache continueOnError="false" enabled="true" name="lc-oauth-token">
+  <!-- The cache to read from. -->
+  <CacheResource>oauth-access-token</CacheResource>
+  <!-- Where to assign the retrieved value - here, a variable. -->
+  <AssignTo>clientrequest.oauthtoken</AssignTo>
+  <!-- An enumeration representing a prefix for namespace scope. -->
+  <Scope>Exclusive</Scope>
+  <!-- The unique pointer (a flow variable value) that was used to store the data in the cache. -->
+  <CacheKey>
+    <KeyFragment>apiAccessToken</KeyFragment>
+    <KeyFragment ref="request.header.apikey"/>
+  </CacheKey>
+</LookupCache>
